@@ -1,46 +1,56 @@
-class Solution:
-    def friendRequests(self, n: int, restrictions: List[List[int]], requests: List[List[int]]) -> List[bool]:
-        parent = list(range(n))
-        rank = [0] * n
+# Union-find template
+class UnionFind:
+    def __init__(self, n: int):
+        self.parent = list(range(n))
+        self.size = [1] * n
+        self.n = n
+        # Current number of connected components
+        self.setCount = n
 
-        def find(x):
-            while parent[x] != x:
-                parent[x] = parent[parent[x]]
-                x = parent[x]
+    def findset(self, x: int) -> int:
+        if self.parent[x] == x:
             return x
+        self.parent[x] = self.findset(self.parent[x])
+        return self.parent[x]
 
-        def union(x, y):
-            rx, ry = find(x), find(y)
-            if rx == ry:
-                return
-            if rank[rx] < rank[ry]:
-                parent[rx] = ry
-            elif rank[rx] > rank[ry]:
-                parent[ry] = rx
+    def unite(self, x: int, y: int) -> bool:
+        x, y = self.findset(x), self.findset(y)
+        if x == y:
+            return False
+        if self.size[x] < self.size[y]:
+            x, y = y, x
+        self.parent[y] = x
+        self.size[x] += self.size[y]
+        self.setCount -= 1
+        return True
+
+    def connected(self, x: int, y: int) -> bool:
+        x, y = self.findset(x), self.findset(y)
+        return x == y
+
+
+class Solution:
+    def friendRequests(
+        self, n: int, restrictions: List[List[int]], requests: List[List[int]]
+    ) -> List[bool]:
+        uf = UnionFind(n)
+        ans = list()
+
+        for req in requests:
+            x, y = uf.findset(req[0]), uf.findset(req[1])
+            if x != y:
+                check = True
+                for res in restrictions:
+                    u, v = uf.findset(res[0]), uf.findset(res[1])
+                    if (x == u and y == v) or (x == v and y == u):
+                        check = False
+                        break
+                if check:
+                    ans.append(True)
+                    uf.unite(x, y)
+                else:
+                    ans.append(False)
             else:
-                parent[ry] = rx
-                rank[rx] += 1
-
-        ans = []
-
-        for u, v in requests:
-            ru, rv = find(u), find(v)
-
-            if ru == rv:
                 ans.append(True)
-                continue
-
-            ok = True
-            for x, y in restrictions:
-                rx, ry = find(x), find(y)
-
-                if (ru == rx and rv == ry) or (ru == ry and rv == rx):
-                    ok = False
-                    break
-
-            ans.append(ok)
-
-            if ok:
-                union(ru, rv)
 
         return ans
