@@ -105,6 +105,7 @@ Git commit is created with the latest solution
 ## Array
 |  |
 | ------- |
+| [0001-two-sum](https://github.com/13msrajput/LeetCode-Submissions/tree/master/0001-two-sum) |
 | [0307-range-sum-query-mutable](https://github.com/Mohit-1307/LeetCode-Submissions/tree/master/0307-range-sum-query-mutable) |
 | [0407-trapping-rain-water-ii](https://github.com/Mohit-1307/LeetCode-Submissions/tree/master/0407-trapping-rain-water-ii) |
 | [0453-minimum-moves-to-equal-array-elements](https://github.com/13msrajput/LeetCode-Submissions/tree/master/0453-minimum-moves-to-equal-array-elements) |
@@ -423,6 +424,7 @@ Git commit is created with the latest solution
 ## Hash Table
 |  |
 | ------- |
+| [0001-two-sum](https://github.com/13msrajput/LeetCode-Submissions/tree/master/0001-two-sum) |
 | [0460-lfu-cache](https://github.com/Mohit-1307/LeetCode-Submissions/tree/master/0460-lfu-cache) |
 | [0532-k-diff-pairs-in-an-array](https://github.com/Mohit-1307/LeetCode-Submissions/tree/master/0532-k-diff-pairs-in-an-array) |
 | [0599-minimum-index-sum-of-two-lists](https://github.com/Mohit-1307/LeetCode-Submissions/tree/master/0599-minimum-index-sum-of-two-lists) |
